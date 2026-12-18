@@ -1,0 +1,50 @@
+---
+# Playbook de configuração do servidor web Apache na VM do Vagrant.
+# Execução, de dentro do container (projeto montado em /app):
+#   ansible-playbook -i inventory.ini playbook.yaml
+
+- name: Configurar servidor web Apache na VM (Managed Node)
+  hosts: web
+  become: true
+
+  tasks:
+    - name: Atualizar o cache de pacotes
+      ansible.builtin.apt:
+        update_cache: true
+
+    - name: Atualizar os pacotes instalados
+      ansible.builtin.apt:
+        upgrade: safe
+
+    - name: Instalar o Apache
+      ansible.builtin.apt:
+        name: apache2
+        state: present
+
+    - name: Iniciar e habilitar o Apache no boot
+      ansible.builtin.service:
+        name: apache2
+        state: started
+        enabled: true
+
+    - name: Publicar a pagina inicial
+      ansible.builtin.copy:
+        dest: /var/www/html/index.html
+        owner: www-data
+        group: www-data
+        mode: "0644"
+        content: |
+          <!DOCTYPE html>
+          <html lang="pt-BR">
+          <head>
+            <meta charset="utf-8">
+            <title>Projeto DevOps - Docker + Vagrant + Ansible + Testinfra</title>
+          </head>
+          <body>
+            <h1>Servidor web provisionado com Ansible</h1>
+            <p>Servidor: {{ ansible_hostname }}</p>
+            <p>Sistema: {{ ansible_distribution }} {{ ansible_distribution_version }}</p>
+            <p>IP: {{ ansible_default_ipv4.address }}</p>
+            <p>Configuração aplicada por Ansible a partir do container (Control Node).</p>
+          </body>
+          </html>
