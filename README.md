@@ -67,13 +67,11 @@ O parâmetro `-v` compartilha a pasta do projeto com o container, em `/app`.
 
 ### Atalho com scripts
 
-> Os scripts ainda serão adicionados ao repositório. Até lá, siga os passos 3 a 7.
-
-Dentro do container, os scripts substituem os passos 4 a 7:
+Dentro do container, os scripts substituem os passos 3 a 7:
 
 ```bash
-bash scripts/preparar.sh   # prepara a chave, testa a conexão e executa o playbook
-bash scripts/validar.sh    # executa os testes
+bash scripts/preparar.sh   # confere as ferramentas, copia a chave e verifica o host.docker.internal
+bash scripts/validar.sh    # testa a conexão (ping), executa o playbook e roda os testes
 ```
 
 ### 3. Validar as ferramentas
@@ -154,13 +152,14 @@ Para recriar do zero, execute `vagrant up` e repita a partir do passo 2. Não é
 ├── inventory.ini       # Dados de conexão com a VM
 ├── playbook.yaml       # Instalação do Apache e página HTML
 ├── scripts/
-│   ├── preparar.sh     # Prepara o ambiente e executa o playbook
-│   └── validar.sh      # Executa os testes
+│   ├── preparar.sh     # Confere as ferramentas, copia a chave e verifica o host
+│   └── validar.sh      # Testa a conexão, executa o playbook e roda os testes
 ├── tests/
 │   └── test_web.py     # Testes de infraestrutura
 ├── evidencias/         # Capturas de tela da execução
 └── docs/
     └── arquitetura.md  # Arquitetura e decisões técnicas
+    └── validacao.md    # Validação e evidências da execução
 ```
 
 ## Equipe
